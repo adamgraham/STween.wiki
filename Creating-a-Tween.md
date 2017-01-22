@@ -1,6 +1,3 @@
-# STween
-
-### Creating a Tween
 STween makes creating Tween animations very simple. Regardless of how it is created, a Tween requires only a few arguments:
 - A target object conforming to the `STween.Tweenable` protocol
   - This protocol provides a type of object with all of the properties that can be animated, as well as a way for those animatable properties to be applied back on the target object during each update cycle.
