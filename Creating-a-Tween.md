@@ -36,9 +36,3 @@ There are many other properties that can be modified on a Tween, but they are no
     let view = UIView()
     let tween = Tweener.from(target: view, properties: [.width(100.0), .height(100.0)], duration: 1.0)
     ```
-
-### Modifying a Tween
-...
-
-### Controlling a Tween
-...
