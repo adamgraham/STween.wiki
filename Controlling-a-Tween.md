@@ -70,7 +70,7 @@ Finally, to actually invoke a state change on a `Tween` object, use the `invoke`
 @discardableResult func invoke(_ stateChange: TweenStateChange) -> Bool
 ```
 
-### Usage
+### Example
 
 ``` swift
 Defaults.autoStartTweens = false
