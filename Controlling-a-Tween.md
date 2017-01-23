@@ -1,4 +1,9 @@
-By default, any Tween that is created is automatically started after initialization and killed upon completion (these settings can be modified via the `STween.Defaults` class). If needed, a Tween can be manually controlled. A single `Tween` object can only be in one state at any given time, as described by the `STween.TweenState` enum.
+By default, any Tween that is created is automatically started after initialization and killed upon completion (these settings can be modified via the `STween.Defaults` class). If needed, though, a Tween can be manually controlled.
+
+### STween.TweenState
+
+A single `Tween` object can only be in one state at any given time, as described by the `STween.TweenState` enum.
+
 ``` swift
 /// An enum to describe the state of a `Tween`.
 public enum TweenState {
@@ -18,18 +23,11 @@ public enum TweenState {
 
 }
 ```
-To alter the state of a Tween, use the following method, as described in the `STween.Tween` protocol, in conjunction with the `STween.TweenStateChange` enum.
-``` swift
-/**
- A method to invoke a change of state on `self`.
 
- - Parameters:
-    - stateChange: The change of state to be invoked on `self`.
+### STween.TweenStateChange
 
- - Returns: `true` if the state of `self` is changed successfully.
- */
-@discardableResult func invoke(_ stateChange: TweenStateChange) -> Bool
-```
+The `STween.TweenStateChange` enum describes the state change methods that can be invoked on a `Tween` object.
+
 ``` swift
 /// An enum to describe a change of state method of a `Tween`.
 public enum TweenStateChange {
@@ -55,7 +53,25 @@ public enum TweenStateChange {
 
 }
 ```
-Take note that a Tween cannot always go from one state to any other. For example, if a Tween is *not* in the `active` state, an `update` state change cannot be invoked on it. Let's see all of this in action:
+
+### STween.Tween: invoke(_:)
+
+Finally, to actually invoke a state change on a `Tween` object, use the `invoke` method in conjunction with the enums defined above. Take note that a Tween cannot always go from one state to any other. For example, if a Tween is *not* in the `.active` state, an `.update` state change cannot be invoked on it. The `invoke` method returns a `Bool` indicating if the state change was successful.
+
+``` swift
+/**
+ A method to invoke a change of state on `self`.
+
+ - Parameters:
+    - stateChange: The change of state to be invoked on `self`.
+
+ - Returns: `true` if the state of `self` is changed successfully.
+ */
+@discardableResult func invoke(_ stateChange: TweenStateChange) -> Bool
+```
+
+### Usage
+
 ``` swift
 Defaults.autoStartTweens = false
 Defaults.autoKillCompletedTweens = true
@@ -73,4 +89,5 @@ tween.invoke(.complete) // state becomes completed, then killed
 tween.invoke(.reset)    // state becomes new
 tween.invoke(.kill)     // state becomes killed
 ```
-Lastly, note that when a Tween is initialized or reset, it is added to the list of tracked Tweens managed by `STween.Tweener`. However, when a Tween is killed it is removed from the list.
+
+Note that when a Tween is initialized or reset, it is added to the list of tracked Tweens managed by `STween.Tweener`. However, when a Tween is killed it is removed from the list.
