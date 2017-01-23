@@ -39,5 +39,3 @@ Once a Tween has been created, there are a few properties that can be modified o
     /// **Note:** Assigning while `self` is active may cause undesired behavior.
     var duration: TimeInterval { get set }
     ```
-
-### Usage
