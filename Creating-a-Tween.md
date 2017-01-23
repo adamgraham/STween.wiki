@@ -73,19 +73,7 @@ As you can see in the above implementations, the `tween` methods use the class `
 
  - Returns: The `Tween` control for the animation.
  */
-public static func to<Target: Tweenable>(target: Target, properties: [Target.TweenProperty], duration: TimeInterval, completion: Callback? = nil) -> Tween {
-    let tween = TweenAnimation(target: target, properties: properties, duration: duration)
-    tween.reversed = false
-    tween.callback(set: .complete, value: completion)
-
-    add(tween)
-
-    if Defaults.autoStartTweens {
-        queue(tween)
-    }
-
-    return tween
-}
+public static func to<Target: Tweenable>(target: Target, properties: [Target.TweenProperty], duration: TimeInterval, completion: Callback? = nil) -> Tween
 ```
 ``` swift
 let view = UIView()
@@ -109,19 +97,7 @@ Additionally, you can use the `from` static method to create an animation in rev
 
  - Returns: The `Tween` control for the animation.
  */
-public static func from<Target: Tweenable>(target: Target, properties: [Target.TweenProperty], duration: TimeInterval, completion: Callback? = nil) -> Tween {
-    let tween = TweenAnimation(target: target, properties: properties, duration: duration)
-    tween.reversed = true
-    tween.callback(set: .complete, value: completion)
-
-    add(tween)
-
-    if Defaults.autoStartTweens {
-        queue(tween)
-    }
-
-    return tween
-}
+public static func from<Target: Tweenable>(target: Target, properties: [Target.TweenProperty], duration: TimeInterval, completion: Callback? = nil) -> Tween
 ```
 ``` swift
 let view = UIView()
