@@ -2,40 +2,40 @@ Once a Tween has been created there are a few properties that can be modified on
 
 ### STween.Tween
 
-- ease
+``` swift
+/// The `Ease` represented by `self`.
+var ease: Ease { get set }
+```
 
-    ``` swift
-    /// The `Ease` represented by `self`.
-    var ease: Ease { get set }
-    ```
+``` swift
+/// The state of `self` animating *to* the target property values (`false`) or
+/// *from* the target property values (`true`).
+///
+/// **Note:** Has no effect once `self` is started.
+var reversed: Bool { get set }
+```
 
-- reversed
+``` swift
+/// The amount of time, in seconds, before `self` starts updating after
+/// starting.
+///
+/// **Note:** Assigning has no effect once `self` is started.
+var delay: TimeInterval { get set }
+```
 
-    ``` swift
-    /// The state of `self` animating *to* the target property values (`false`) or
-    /// *from* the target property values (`true`).
-    ///
-    /// **Note:** Has no effect once `self` is started.
-    var reversed: Bool { get set }
-    ```
+``` swift
+/// The total amount of time, in seconds, `self` is set to run.
+///
+/// **Note:** Assigning while `self` is active may cause undesired behavior.
+var duration: TimeInterval { get set }
+```
 
-- delay
+### Example
 
-
-    ``` swift
-    /// The amount of time, in seconds, before `self` starts updating after
-    /// starting.
-    ///
-    /// **Note:** Assigning has no effect once `self` is started.
-    var delay: TimeInterval { get set }
-    ```
-
-- duration
-
-
-    ``` swift
-    /// The total amount of time, in seconds, `self` is set to run.
-    ///
-    /// **Note:** Assigning while `self` is active may cause undesired behavior.
-    var duration: TimeInterval { get set }
-    ```
+``` swift
+let view = UIView()
+let tween = view.tween(.width(100.0), duration: 1.0)
+tween.reversed = true
+tween.ease = .backIn
+tween.delay = 0.5
+```
