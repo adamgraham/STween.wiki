@@ -1,4 +1,4 @@
-Once a Tween has been created, there are a few properties that can be modified on it, as described in the `STween.Tween` protocol. Usually these properties should be modified before the `Tween` object is started, otherwise unexpected behaviors can result if modified while the Tween is active.
+Once a Tween has been created, there are a few properties that can be modified on it, as described in the `STween.Tween` protocol. Usually these properties should be modified before the `Tween` object is started, otherwise undesired behaviors can result if modified while the Tween is active.
 
 ### STween.Tween
 
