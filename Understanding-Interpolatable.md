@@ -2,6 +2,8 @@ In order to animate data values, a type must conform to the `STween.Interpolatab
 
 ### STween.Interpolatable
 
+The `interpolate` method of the `STween.Interpolatable` protocol works as a bridge between the animating object and the easing algorithms defined in the `STween.EasingAlgorithms` class. For each property on the data type that needs to be interpolated, the starting and ending value is passed to the easing algorithm along with a duration and elapsed time. The elapsed time divided over the duration acts a percentage, which is then used to calculate the value between the starting and ending position. Pass all of this information through a specific easing algorithm and the result is an interpolated value. Transform these interpolated values into the desired data type and then it can be applied back on the animating object.
+
 ``` swift
 /// A protocol to provide interpolation functionality.
 public protocol Interpolatable {
