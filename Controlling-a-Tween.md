@@ -70,6 +70,23 @@ Finally, to actually invoke a state change on a `Tween` object, use the `invoke`
 @discardableResult func invoke(_ stateChange: TweenStateChange) -> Bool
 ```
 
+### STween.Tweener: invokeStateChangeOnAllTweens(_:)
+
+Additionally, a state change can be invoked globally on all tracked Tweens via the `STween.Tweener` class.
+
+``` swift
+/**
+ A method to invoke a change of state on all tracked tweens. An optional
+ callback will be invoked after all the tweens have changed state.
+
+ - Parameters:
+    - stateChange: The change of state to be invoked on each tween.
+    - completion: An optional callback invoked after all the tweens have
+                  changed state.
+ */
+public static func invokeStateChangeOnAllTweens(_ stateChange: TweenStateChange, completion: Callback? = nil) {
+```
+
 ### Example
 
 ``` swift
@@ -88,6 +105,8 @@ tween.invoke(.restart)  // state becomes active
 tween.invoke(.complete) // state becomes completed, then killed
 tween.invoke(.reset)    // state becomes new
 tween.invoke(.kill)     // state becomes killed
+
+Tweener.invokeStateChangeOnAllTweens(.kill)
 ```
 
 Note that when a Tween is initialized or reset, it is added to the list of tracked Tweens managed by `STween.Tweener`. However, when a Tween is killed it is removed from the list.
