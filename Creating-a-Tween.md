@@ -103,3 +103,21 @@ public static func from<Target: Tweenable>(target: Target, properties: [Target.T
 let view = UIView()
 let tween = Tweener.from(target: view, properties: [.width(100.0), .height(100.0)], duration: 1.0)
 ```
+
+### Completion Events
+
+Every method of creating a tween allows for an optional completion closure that will be invoked when the animation is finished. Note: the examples below use Swift's trailing closure syntax.
+
+``` swift
+let view = UIView()
+
+view.tween(.width(100.0), duration: 1.0) {
+    // handle completion event
+    view.layoutIfNeeded()
+}
+
+Tweener.to(target: view, properties: [.height(100.0)], duration: 1.0) {
+    // handle completion event
+    view.layoutIfNeeded()
+}
+```
