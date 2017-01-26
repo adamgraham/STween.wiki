@@ -1,3 +1,4 @@
+http://easings.net/#easeInQuart
 ``` swift
 /**
  The algorithmic function of a `quartIn` ease used to calculate a value
@@ -17,6 +18,10 @@ internal static func quartIn<Number: FloatingPoint>(b: Number, c: Number, t: Num
     return c * m + b
 }
 ```
+
+***
+
+http://easings.net/#easeOutQuart
 ``` swift
 /**
  The algorithmic function of a `quartOut` ease used to calculate a value
@@ -37,6 +42,10 @@ internal static func quartOut<Number: FloatingPoint>(b: Number, c: Number, t: Nu
     return -c * m + b
 }
 ```
+
+***
+
+http://easings.net/#easeInOutQuart
 ``` swift
 /**
  The algorithmic function of a `quartInOut` ease used to calculate a value
