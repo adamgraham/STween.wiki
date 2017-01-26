@@ -70,7 +70,7 @@ public enum TweenStateChange {
 
 ### Example
 
-The three most common callback events are `.complete`, `.kill`, and `.update`, but any of the state change methods can be responded to. Every Tween creation method offers an optional parameter to automatically set the newly created Tween's `.complete` callback, as illustrated below. Note, this example uses Swift's trailing closure syntax.
+The three most common callback events are `.complete`, `.kill`, and `.update`, but any of the state change methods can be responded to. Every Tween creation method offers an optional parameter to automatically set the newly created Tween's `.complete` callback, as illustrated below. Note: the examples below use Swift's trailing closure syntax.
 
 ``` swift
 let view = UIView()
