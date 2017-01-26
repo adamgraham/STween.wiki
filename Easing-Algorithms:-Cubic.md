@@ -1,3 +1,4 @@
+http://easings.net/#easeInCubic
 ``` swift
 /**
  The algorithmic function of a `cubicIn` ease used to calculate a value
@@ -17,6 +18,10 @@ internal static func cubicIn<Number: FloatingPoint>(b: Number, c: Number, t: Num
     return c * m + b
 }
 ```
+
+***
+
+http://easings.net/#easeOutCubic
 ``` swift
 /**
  The algorithmic function of a `cubicOut` ease used to calculate a value
@@ -37,6 +42,10 @@ internal static func cubicOut<Number: FloatingPoint>(b: Number, c: Number, t: Nu
     return c * m + b
 }
 ```
+
+***
+
+http://easings.net/#easeInOutCubic
 ``` swift
 /**
  The algorithmic function of a `cubicInOut` ease used to calculate a value
