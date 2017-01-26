@@ -30,7 +30,7 @@ var delay: TimeInterval { get set }
 var duration: TimeInterval { get set }
 ```
 
-### Example
+### Examples
 
 ``` swift
 let view = UIView()
