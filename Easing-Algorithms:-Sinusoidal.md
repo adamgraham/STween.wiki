@@ -1,3 +1,4 @@
+http://easings.net/#easeInSine
 ``` swift
 /**
  The algorithmic function of a `sineIn` ease used to calculate a value
@@ -17,6 +18,10 @@ internal static func sineIn<Number: FloatingPoint>(b: Number, c: Number, t: Numb
     return -c * m + c + b
 }
 ```
+
+***
+
+http://easings.net/#easeOutSine
 ``` swift
 /**
  The algorithmic function of a `sineOut` ease used to calculate a value
@@ -36,6 +41,10 @@ internal static func sineOut<Number: FloatingPoint>(b: Number, c: Number, t: Num
     return c * m + b
 }
 ```
+
+***
+
+http://easings.net/#easeInOutSine
 ``` swift
 /**
  The algorithmic function of a `sineInOut` ease used to calculate a value
