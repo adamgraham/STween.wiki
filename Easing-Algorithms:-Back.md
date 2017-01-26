@@ -1,3 +1,4 @@
+http://easings.net/#easeInBack
 ``` swift
 /**
  The algorithmic function of a `backIn` ease used to calculate a value
@@ -19,6 +20,10 @@ internal static func backIn<Number: FloatingPoint>(b: Number, c: Number, t: Numb
     return c * m + b
 }
 ```
+
+***
+
+http://easings.net/#easeOutBack
 ``` swift
 /**
  The algorithmic function of a `backOut` ease used to calculate a value
@@ -41,6 +46,10 @@ internal static func backOut<Number: FloatingPoint>(b: Number, c: Number, t: Num
     return c * m + b
 }
 ```
+
+***
+
+http://easings.net/#easeInOutBack
 ``` swift
 /**
  The algorithmic function of a `backInOut` ease used to calculate a value
