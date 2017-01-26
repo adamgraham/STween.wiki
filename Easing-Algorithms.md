@@ -10,6 +10,9 @@ Easing algorithms calculate the value between a starting and ending position at 
 > in time, we can find one, and only one, corresponding position."
 > \- [Robert Penner](http://robertpenner.com/easing/penner_chapter7_tweening.pdf)
 
+### Method Definition
+
+Easing algorithm methods are defined using the typealias shown below. They use generics to allow for native support of any `FloatingPoint` number, reducing the overall number of type casts and improving performance.
 ``` swift
 /**
  A method to calculate a value between a starting and ending position at 
@@ -29,6 +32,8 @@ internal typealias EaseAlgorithm<Number: FloatingPoint> = (
     _ t: Number,
     _ d: Number) -> Number
 ```
+
+### Algorithm References
 
 - [Linear](https://github.com/adamgraham/STween/wiki/Easing-Algorithms:-Linear)
 - [Sinusoidal](https://github.com/adamgraham/STween/wiki/Easing-Algorithms:-Sinusoidal)
