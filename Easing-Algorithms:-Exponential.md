@@ -1,3 +1,4 @@
+http://easings.net/#easeInExpo
 ``` swift
 /**
  The algorithmic function of an `expoIn` ease used to calculate a value
@@ -22,6 +23,10 @@ internal static func expoIn<Number: FloatingPoint>(b: Number, c: Number, t: Numb
     }
 }
 ```
+
+***
+
+http://easings.net/#easeOutExpo
 ``` swift
 /**
  The algorithmic function of an `expoOut` ease used to calculate a value
@@ -46,6 +51,10 @@ internal static func expoOut<Number: FloatingPoint>(b: Number, c: Number, t: Num
     }
 }
 ```
+
+***
+
+http://easings.net/#easeInOutExpo
 ``` swift
 /**
  The algorithmic function of an `expoInOut` ease used to calculate a value
