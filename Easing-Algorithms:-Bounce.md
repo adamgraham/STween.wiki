@@ -1,3 +1,4 @@
+http://easings.net/#easeInBounce
 ``` swift
 /**
  The algorithmic function of a `bounceIn` ease used to calculate a value
@@ -16,6 +17,10 @@ internal static func bounceIn<Number: FloatingPoint>(b: Number, c: Number, t: Nu
     return c - m + b
 }
 ```
+
+***
+
+http://easings.net/#easeOutBounce
 ``` swift
 /**
  The algorithmic function of a `bounceOut` ease used to calculate a value
@@ -50,6 +55,10 @@ internal static func bounceOut<Number: FloatingPoint>(b: Number, c: Number, t: N
     return c * m + b
 }
 ```
+
+***
+
+http://easings.net/#easeInOutBounce
 ``` swift
 /**
  The algorithmic function of a `bounceInOut` ease used to calculate a value
