@@ -1,11 +1,15 @@
 Welcome to the STween wiki! See the below pages for detailed documentation and usage:
 
 ### Usage Guide
-- [Creating a Tween](https://github.com/adamgraham/STween/wiki/Creating-a-Tween)
-- [Modifying a Tween](https://github.com/adamgraham/STween/wiki/Modifying-a-Tween)
-- [Controlling a Tween](https://github.com/adamgraham/STween/wiki/Controlling-a-Tween)
-- [Responding to a Tween](https://github.com/adamgraham/STween/wiki/Responding-to-a-Tween)
-- [Understanding Interpolation](https://github.com/adamgraham/STween/wiki/Understanding-Interpolation)
+- Tweening
+  - [Creating a Tween](https://github.com/adamgraham/STween/wiki/Creating-a-Tween)
+  - [Modifying a Tween](https://github.com/adamgraham/STween/wiki/Modifying-a-Tween)
+  - [Controlling a Tween](https://github.com/adamgraham/STween/wiki/Controlling-a-Tween)
+  - [Responding to a Tween](https://github.com/adamgraham/STween/wiki/Responding-to-a-Tween)
+- Easing
+  - [Easing Algorithms](https://github.com/adamgraham/STween/wiki/Easing-Algorithms)
+- Interpolation
+  - [Understanding Interpolation](https://github.com/adamgraham/STween/wiki/Understanding-Interpolation)
 
 ### API Documentation
 - [Home](https://adamgraham.github.io/STween/)
