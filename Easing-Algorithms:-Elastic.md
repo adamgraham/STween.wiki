@@ -1,3 +1,4 @@
+http://easings.net/#easeInElastic
 ``` swift
 /**
  The algorithmic function of an `elasticIn` ease used to calculate a value
@@ -36,6 +37,10 @@ internal static func elasticIn<Number: FloatingPoint>(b: Number, c: Number, t: N
     return m + b
 }
 ```
+
+***
+
+http://easings.net/#easeOutElastic
 ``` swift
 /**
  The algorithmic function of an `elasticOut` ease used to calculate a value
@@ -72,6 +77,10 @@ internal static func elasticOut<Number: FloatingPoint>(b: Number, c: Number, t: 
     return c + m + b
 }
 ```
+
+***
+
+http://easings.net/#easeInOutElastic
 ``` swift
 /**
  The algorithmic function of an `elasticInOut` ease used to calculate a value
