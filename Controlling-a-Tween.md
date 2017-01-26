@@ -87,7 +87,7 @@ Additionally, a state change can be invoked globally on all tracked Tweens via t
 public static func invokeStateChangeOnAllTweens(_ stateChange: TweenStateChange, completion: Callback? = nil) {
 ```
 
-### Example
+### Examples
 
 ``` swift
 Defaults.autoStartTweens = false
