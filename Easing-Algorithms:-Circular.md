@@ -1,3 +1,4 @@
+http://easings.net/#easeInCirc
 ``` swift
 /**
  The algorithmic function of a `circIn` ease used to calculate a value
@@ -19,6 +20,10 @@ internal static func circIn<Number: FloatingPoint>(b: Number, c: Number, t: Numb
     return -c * m + b
 }
 ```
+
+***
+
+http://easings.net/#easeOutCirc
 ``` swift
 /**
  The algorithmic function of a `circOut` ease used to calculate a value
@@ -40,6 +45,10 @@ internal static func circOut<Number: FloatingPoint>(b: Number, c: Number, t: Num
     return c * m + b
 }
 ```
+
+***
+
+http://easings.net/#easeInOutCirc
 ``` swift
 /**
  The algorithmic function of a `circInOut` ease used to calculate a value
