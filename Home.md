@@ -25,7 +25,7 @@ Welcome to the STween wiki! See the below pages for detailed documentation and u
 
 ### API Documentation
 - [Home](https://adamgraham.github.io/STween/)
-- [Tweening](https://adamgraham.github.io/STween/Tweening.html)
 - [Easing](https://adamgraham.github.io/STween/Easing.html)
 - [Interpolation](https://adamgraham.github.io/STween/Interpolation.html)
+- [Tweening](https://adamgraham.github.io/STween/Tweening.html)
 - [Settings](https://adamgraham.github.io/STween/Settings.html)
