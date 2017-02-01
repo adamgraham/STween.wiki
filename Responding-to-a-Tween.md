@@ -76,7 +76,8 @@ The three most common callback events are `.complete`, `.kill`, and `.update`, b
 let view = UIView()
 
 // animate the view's width and height to 100.0
-let tween = view.tween(.size(CGSize(width: 100.0, height: 100.0)), duration: 1.0) {
+let size = CGSize(width: 100.0, height: 100.0)
+let tween = view.tween(.size(size), duration: 1.0) {
     // upon completion of the animation, print the view's frame.size
     print(view.frame.size)
 }
