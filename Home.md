@@ -6,7 +6,7 @@ Welcome to the STween wiki! See the below pages for detailed documentation and u
   - [Modifying a Tween](https://github.com/adamgraham/STween/wiki/Modifying-a-Tween)
   - [Controlling a Tween](https://github.com/adamgraham/STween/wiki/Controlling-a-Tween)
   - [Responding to a Tween](https://github.com/adamgraham/STween/wiki/Responding-to-a-Tween)
-  - [Custom Tweenable Conformane](https://github.com/adamgraham/STween/wiki/Custom-Tweenable-Conformance)
+  - [Custom Tweenable Conformance](https://github.com/adamgraham/STween/wiki/Custom-Tweenable-Conformance)
 - Easing
   - [Easing Algorithms](https://github.com/adamgraham/STween/wiki/Easing-Algorithms)
     - [Linear](https://github.com/adamgraham/STween/wiki/Easing-Algorithms:-Linear)
