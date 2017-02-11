@@ -6,6 +6,8 @@ Welcome to the STween wiki! See the below pages for detailed documentation and u
   - [Modifying a Tween](https://github.com/adamgraham/STween/wiki/Modifying-a-Tween)
   - [Controlling a Tween](https://github.com/adamgraham/STween/wiki/Controlling-a-Tween)
   - [Responding to a Tween](https://github.com/adamgraham/STween/wiki/Responding-to-a-Tween)
+- Interpolation
+  - [Understanding Interpolation](https://github.com/adamgraham/STween/wiki/Understanding-Interpolation)
 - Easing
   - [Easing Algorithms](https://github.com/adamgraham/STween/wiki/Easing-Algorithms)
     - [Linear](https://github.com/adamgraham/STween/wiki/Easing-Algorithms:-Linear)
@@ -19,8 +21,6 @@ Welcome to the STween wiki! See the below pages for detailed documentation and u
     - [Back](https://github.com/adamgraham/STween/wiki/Easing-Algorithms:-Back)
     - [Elastic](https://github.com/adamgraham/STween/wiki/Easing-Algorithms:-Elastic)
     - [Bounce](https://github.com/adamgraham/STween/wiki/Easing-Algorithms:-Bounce)
-- Interpolation
-  - [Understanding Interpolation](https://github.com/adamgraham/STween/wiki/Understanding-Interpolation)
 
 ### API Documentation
 - [Home](https://adamgraham.github.io/STween/)
