@@ -23,7 +23,7 @@ public protocol Interpolatable {
 
      - Returns: The value interpolated between the start and end value.
      */
-    static func interpolate(from startValue: Value, to endValue: Value, withEase ease: Ease,
+    static func interpolate(from startValue: Value, to endValue: Value, with ease: Ease,
                             elapsed: TimeInterval, duration: TimeInterval) -> Value
 
 }
@@ -34,7 +34,7 @@ public protocol Interpolatable {
 ``` swift
 extension Interpolatable where Self: UnsignedInteger {
 
-    public static func interpolate(from startValue: Self, to endValue: Self, withEase ease: Ease,
+    public static func interpolate(from startValue: Self, to endValue: Self, with ease: Ease,
                                    elapsed: TimeInterval, duration: TimeInterval) -> Self
 
         let start = Double(unsignedInteger: startValue)
@@ -50,7 +50,7 @@ extension Interpolatable where Self: UnsignedInteger {
 ``` swift
 extension CGPoint: Interpolatable {
 
-    public static func interpolate(from startValue: CGPoint, to endValue: CGPoint, withEase ease: Ease,
+    public static func interpolate(from startValue: CGPoint, to endValue: CGPoint, with ease: Ease,
                                    elapsed: TimeInterval, duration: TimeInterval) -> CGPoint
 
         let interpolate: (CGFloat, CGFloat) -> CGFloat = { (start, end) in
@@ -68,7 +68,7 @@ extension CGPoint: Interpolatable {
 ``` swift
 extension CIColor: Interpolatable {
 
-    public static func interpolate(from startValue: CIColor, to endValue: CIColor, withEase ease: Ease,
+    public static func interpolate(from startValue: CIColor, to endValue: CIColor, with ease: Ease,
                                    elapsed: TimeInterval, duration: TimeInterval) -> CIColor
 
         let interpolate: (CGFloat, CGFloat) -> CGFloat = { (start, end) in
@@ -88,7 +88,7 @@ extension CIColor: Interpolatable {
 ``` swift
 extension Date: Interpolatable {
 
-    public static func interpolate(from startValue: Date, to endValue: Date, withEase ease: Ease,
+    public static func interpolate(from startValue: Date, to endValue: Date, with ease: Ease,
                                    elapsed: TimeInterval, duration: TimeInterval) -> Date
 
         let timeInterval = ease.interpolate(from: startValue.timeIntervalSince1970, 
