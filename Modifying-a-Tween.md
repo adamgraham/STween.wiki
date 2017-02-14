@@ -34,7 +34,7 @@ var duration: TimeInterval { get set }
 
 ``` swift
 let view = UIView()
-let tween = view.tween(.width(100.0), duration: 1.0)
+let tween = view.tween(to: .width(100.0), duration: 1.0)
 tween.reversed = true
 tween.ease = .backIn
 tween.delay = 0.5
