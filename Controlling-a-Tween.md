@@ -14,6 +14,8 @@ public enum TweenState {
     case inactive
     /// A case to denote a `Tween` has been started and is updating.
     case active
+    /// A case to denote a `Tween` is about to start, but is waiting for its delay to finish.
+    case delayed
     /// A case to denote a `Tween` has been started but is paused.
     case paused
     /// A case to denote a `Tween` has been completed.
@@ -94,7 +96,7 @@ Defaults.autoStartTweens = false
 Defaults.autoKillCompletedTweens = true
 
 let view = UIView()
-let tween = view.tween(.width(100.0), duration: 1.0)
+let tween = view.tween(to: .width(100.0), duration: 1.0)
 
 tween.invoke(.start)    // state becomes active
 tween.invoke(.pause)    // state becomes paused
