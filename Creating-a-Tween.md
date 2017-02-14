@@ -3,105 +3,39 @@ STween makes creating Tween animations very simple. Regardless of how it is crea
   - This protocol provides a type of object with all of the properties that can be animated, as well as a way for those animatable properties to be applied back on the target object during each update cycle.
 - The properties to be animated on the target object
   - Every object conforming to the `STween.Tweenable` protocol comes with a list of properties that can be animated on the object type. This list comes via an enum called `STween.Tweenable.TweenProperty`. 
-  - Each case of the enum takes an associated value, which is the value you want to be applied on the target by the end of the animation. For example, `UIView.TweenProperty.width(100.0)` means you want to animate a view's width to `100.0`. 
+  - Each case of the enum takes an associated value, which is the value you want to be applied on the target by the end of the animation. For example, `UIViewTweenProperty.width(100.0)` means you want to animate a view's width to `100.0`. 
 - The length of time for the animation
 
 ### STween.Tweenable
 
-The easiest way to create a Tween animation is to call the method `tween` on any object conforming to the `STween.Tweenable` protocol.
+The easiest way to create a Tween animation is to call the method `tween` on any object conforming to the `STween.Tweenable` protocol. There is a method to animate **to** a property as well as a method to animate **from** a property. Additionally, there are overrides to the `tween` method to allow for the animation of an array of properties.
 
 ``` swift
-/**
- A method to create an animation of a tweenable property on `self` with a
- given duration.
-
- - Parameters:
-    - property: The property to be animated.
-    - duration: The amount of time, in seconds, the animation will run.
-    - completion: A callback invoked when the animation is finished.
-
- - Returns: The `Tween` control for the animation.
- */
-public final func tween(_ property: Self.TweenProperty, duration: TimeInterval, completion: Callback? = nil) -> Tween {
-    return Tweener.to([property], on: self, duration: duration, completion: completion)
-}
+@discardableResult func tween(to property: TweenProperty, duration: TimeInterval, completion: Callback? = nil) -> Tween
+@discardableResult func tween(to properties: [TweenProperty], duration: TimeInterval, completion: Callback? = nil) -> Tween
+@discardableResult func tween(from property: TweenProperty, duration: TimeInterval, completion: Callback? = nil) -> Tween
+@discardableResult func tween(from properties: [TweenProperty], duration: TimeInterval, completion: Callback? = nil) -> Tween
 ```
 ``` swift
 let view = UIView()
-let tween = view.tween(.width(100.0), duration: 1.0)
-```
-
-There is also an override to the `tween` method to allow for the animation of an array of properties.
-
-``` swift
-/**
- A method to create an animation of an array of tweenable properties on
- `self` with a given duration.
-
- - Parameters:
-    - properties: The array of properties to be animated.
-    - duration: The amount of time, in seconds, the animation will run.
-    - completion: A callback invoked when the animation is finished.
-
- - Returns: The `Tween` control for the animation.
- */
-public final func tween(_ properties: [Self.TweenProperty], duration: TimeInterval, completion: Callback? = nil) -> Tween {
-    return Tweener.to(properties, on: self, duration: duration, completion: completion)
-}
-```
-``` swift
-let view = UIView()
-let tween = view.tween([.width(100.0), .height(100.0)], duration: 1.0)
+view.tween(to: .width(100.0), duration: 1.0)
+view.tween(to: [.width(100.0), .height(100.0)], duration: 1.0)
+view.tween(from: .width(100.0), duration: 1.0)
+view.tween(from: [.width(100.0), .height(100.0)], duration: 1.0)
 ```
 
 ### STween.Tweener
 
-As you can see in the above implementations, the `tween` methods use the class `STween.Tweener` to create the animation. This class stores and manages all Tween animations, and it provides the more generic way of creating a Tween via its `to` static method.
+The `tween` methods described above are merely a convenience way of creating an animation, but internally they use the class `STween.Tweener` to create the animation. This class stores and manages all Tween animations, and it provides the more generic way of creating a Tween via two static methods.
 
 ``` swift
-/**
- A method to instantiate a `Tween` that animates an array of properties on 
- a `Tweenable` target *to* their desired values from their current values, 
- with a given duration. The created tween will automatically be queued to
- start if `Defaults.autoStartTweens` is `true`.
-
- - Parameters:
-    - target: The object or data structure on which properties are animated.
-    - properties: The array of properties to be animated on the `target`.
-    - duration: The amount of time, in seconds, the animation will run.
-    - completion: A callback invoked when the animation is finished.
-
- - Returns: The `Tween` control for the animation.
- */
-public static func to<Target: Tweenable>(_ properties: [Target.TweenProperty], on target: Target, duration: TimeInterval, completion: Callback? = nil) -> Tween
+@discardableResult public static func animate<Target: Tweenable>(_ target: Target, to properties: [Target.TweenProperty], duration: TimeInterval, completion: Callback? = nil) -> Tween
+@discardableResult public static func animate<Target: Tweenable>(_ target: Target, from properties: [Target.TweenProperty], duration: TimeInterval, completion: Callback? = nil) -> Tween
 ```
 ``` swift
 let view = UIView()
-let tween = Tweener.to([.width(100.0), .height(100.0)], on: view, duration: 1.0)
-```
-
-Additionally, you can use the `from` static method to create an animation in reverse - the state of animating *from* the target property values instead of *to* the target property values.
-
-``` swift
-/**
- A method to instantiate a `Tween` that animates an array of properties on
- a `Tweenable` target *from* their desired values to their current values, 
- with a given duration. The created tween will automatically be queued to
- start if `Defaults.autoStartTweens` is `true`.
-
- - Parameters:
-    - target: The object or data structure on which properties are animated.
-    - properties: The array of properties to be animated on the `target`.
-    - duration: The amount of time, in seconds, the animation will run.
-    - completion: A callback invoked when the animation is finished.
-
- - Returns: The `Tween` control for the animation.
- */
-public static func from<Target: Tweenable>(_ properties: [Target.TweenProperty], on target: Target, duration: TimeInterval, completion: Callback? = nil) -> Tween
-```
-``` swift
-let view = UIView()
-let tween = Tweener.from([.width(100.0), .height(100.0)], on: view, duration: 1.0)
+Tweener.animate(view, to: [.width(100.0), .height(100.0)], duration: 1.0)
+Tweener.animate(view, from: [.width(100.0), .height(100.0)], duration: 1.0)
 ```
 
 ### Completion Events (Optional)
@@ -111,12 +45,12 @@ Every method of creating a tween allows for an optional completion closure that 
 ``` swift
 let view = UIView()
 
-view.tween(.width(100.0), duration: 1.0) {
+view.tween(to: .width(100.0), duration: 1.0) {
     // handle completion event
     view.layoutIfNeeded()
 }
 
-Tweener.to([.height(100.0)], on: view, duration: 1.0) {
+Tweener.animate(view, from: [.height(100.0)], duration: 1.0) {
     // handle completion event
     view.layoutIfNeeded()
 }
