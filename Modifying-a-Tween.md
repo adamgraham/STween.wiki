@@ -8,19 +8,19 @@ var ease: Ease { get set }
 ```
 
 ``` swift
-/// The state of animating *to* the target property values (`false`) or *from* the target
-/// property values (`true`).
+/// The state of animating *to* the target property values (`false`) or
+/// *from* the target property values (`true`).
 ///
-/// Assigning this will not take effect until the tween is started. If the tween has already
-/// been started, it must be restarted before taking effect.
+/// Assigning this will not take effect until the tween is started. If the tween
+/// has already been started, it must be restarted before taking effect.
 var reversed: Bool { get set }
 ```
 
 ``` swift
 /// The amount of seconds before the tween starts updating after being started.
 ///
-/// Assigning this will not take effect until the tween is started. If the tween has already
-/// been started, it must be restarted before taking effect.
+/// Assigning this will not take effect until the tween is started. If the tween
+/// has already been started, it must be restarted before taking effect.
 var delay: TimeInterval { get set }
 ```
 
