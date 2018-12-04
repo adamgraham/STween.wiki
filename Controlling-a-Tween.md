@@ -1,92 +1,138 @@
-By default, any Tween that is created is automatically started after initialization and killed upon completion (these settings can be modified via the `STween.Defaults` class). If needed, though, a Tween can be manually controlled.
+By default, any tween that is created is automatically started after initialization and killed upon completion (these settings can be modified via the `Defaults` class). If needed, though, a tween can be controlled manually.
 
-### STween.TweenState
+### [TweenState](https://adamgraham.github.io/STween/Enums/TweenState.html)
 
-A single `Tween` object can only be in one state at any given time, as described by the `STween.TweenState` enum.
+A tween can only be in one state at any given time, as described by the `TweenState` enum.
 
 ``` swift
-/// An enum to describe the state of a `Tween`.
+/// The state of a tween.
 public enum TweenState {
 
-    /// A case to denote a `Tween` is brand new or freshly reset.
+    /// The state of a tween that is brand new or has just been revived.
     case new
-    /// A case to denote a `Tween` has not been started, but is not new.
+    /// The state of a tween that has been stopped and is no longer updating.
     case inactive
-    /// A case to denote a `Tween` has been started and is updating.
+    /// The state of a tween that has been started and is currently updating.
     case active
-    /// A case to denote a `Tween` is about to start, but is waiting for its delay to finish.
+    /// The state of a tween that is about to start but is waiting for its delay to elapse.
     case delayed
-    /// A case to denote a `Tween` has been started but is paused.
+    /// The state of a tween that has been started but is paused.
     case paused
-    /// A case to denote a `Tween` has been completed.
+    /// The state of a tween that has been completed.
     case completed
-    /// A case to denote a `Tween` has been killed.
+    /// The state of a tween that has been killed.
     case killed
 
 }
 ```
 
-### STween.TweenStateChange
+### [Tween](https://adamgraham.github.io/STween/Protocols/Tween.html)
 
-The `STween.TweenStateChange` enum describes the state change methods that can be invoked on a `Tween` object.
-
-``` swift
-/// An enum to describe a change of state method of a `Tween`.
-public enum TweenStateChange {
-
-    /// A case to denote a method to start a `Tween`.
-    case start
-    /// A case to denote a method to stop a `Tween`.
-    case stop
-    /// A case to denote a method to restart a `Tween`.
-    case restart
-    /// A case to denote a method to pause a `Tween`.
-    case pause
-    /// A case to denote a method to resume a `Tween`.
-    case resume
-    /// A case to denote a method to complete a `Tween`.
-    case complete
-    /// A case to denote a method to kill a `Tween`.
-    case kill
-    /// A case to denote a method to reset a `Tween`.
-    case reset
-    /// A case to denote a method to update a `Tween`.
-    case update
-
-}
-```
-
-### STween.Tween: invoke(_:)
-
-Finally, to actually invoke a state change on a `Tween` object, use the `invoke` method in conjunction with the enums defined above. Take note that a Tween cannot always go from one state to any other. For example, if a Tween is *not* in the `.active` state, an `.update` state change cannot be invoked on it. The `invoke` method returns a `Bool` indicating if the state change was successful.
+The state of a tween can be changed from calling the various state control methods defined in the `Tween` protocol. Depending on the current state of the tween, not all state control methods are successfully executed. For example, a tween cannot be started if it is already active.
 
 ``` swift
 /**
- A method to invoke a change of state on `self`.
+ Starts the tween for updates, putting it in an `active` state from its beginning values.
 
- - Parameters:
-    - stateChange: The change of state to be invoked on `self`.
+ The tween can only be started if it's in a `new` or `inactive` state.
 
- - Returns: `true` if the state of `self` is changed successfully.
+ - Returns: `true` if the tween is successfully started.
  */
-@discardableResult func invoke(_ stateChange: TweenStateChange) -> Bool
+@discardableResult func start() -> Bool
+
+/**
+ Stops the tween from updating, putting it in an `inactive` state.
+
+ The tween can only be stopped if it's in an `active`, `delayed`, or `paused` state.
+
+ - Returns: `true` if the tween is successfully stopped.
+ */
+@discardableResult func stop() -> Bool
+
+/**
+ Stops the tween, then immediately starts it over again.
+
+ The tween can only be restarted if it's *not* in a `killed` state.
+
+ - Returns: `true` if the tween is successfully restarted.
+ */
+@discardableResult func restart() -> Bool
+
+/**
+ Pauses the tween, maintaining its current progress.
+
+ The tween can only be paused if it's in an `active` or `delayed` state.
+
+ - Returns: `true` if the tween is successfully paused.
+ */
+@discardableResult func pause() -> Bool
+
+/**
+ Resumes the tween, continuing where it left off before being paused.
+
+ The tween can only be resumed if it's in a `paused` state.
+
+ - Returns: `true` if the tween is successfully resumed.
+ */
+@discardableResult func resume() -> Bool
+
+/**
+ Completes updates on the tween, jumping to its ending values if not already there.
+
+ The tween can only be completed if it's *not* already in a `complete` state and not in a
+ `killed` state. The tween will automatically be killed if `Defaults.autoKillCompletedTweens`
+ is `true`.
+
+ - Returns: `true` if the tween is successfully completed.
+ */
+@discardableResult func complete() -> Bool
+
+/**
+ Kills the tween in place, haulting at its current values, and removes it from `Tweener`'s
+ list of tracked tweens.
+
+ The tween can only be killed if it's *not* already in a `killed` state.
+
+ - Returns: `true` if the tween is successfully killed.
+ */
+@discardableResult func kill() -> Bool
+
+/**
+ Revives the tween, putting it in a `new` state, and re-adds it to `Tweener`'s list of tracked
+ tweens.
+
+ The tween can only be revived if it's in a `killed` state.
+
+ - Returns: `true` if the tween is successfully revived.
+ */
+@discardableResult func revive() -> Bool
 ```
 
-### STween.Tweener: invokeStateChangeOnAllTweens(_:)
+### [Tweener](https://adamgraham.github.io/STween/Classes/Tweener.html)
 
-Additionally, a state change can be invoked globally on all tracked Tweens via the `STween.Tweener` class.
+When a tween is initialized or revived, it is added to the list of tracked tweens managed by the `Tweener` class. However, when a tween is killed it is removed from the list. If you are looking to alter the state of all tracked tweens at the same time, you can use the global state control methods defined in the `Tweener` class.
 
 ``` swift
-/**
- A method to invoke a change of state on all tracked tweens. An optional
- callback will be invoked after all the tweens have changed state.
+/// Invokes `start` on all currently tracked tweens.
+public func startAll()
 
- - Parameters:
-    - stateChange: The change of state to be invoked on each tween.
-    - completion: An optional callback invoked after all the tweens have
-                  changed state.
- */
-public static func invokeStateChangeOnAllTweens(_ stateChange: TweenStateChange, completion: Callback? = nil) {
+/// Invokes `stop` on all currently tracked tweens.
+public func stopAll()
+
+/// Invokes `stop` on all currently tracked tweens.
+public func restartAll()
+
+/// Invokes `pause` on all currently tracked tweens.
+public func pauseAll()
+
+/// Invokes `resume` on all currently tracked tweens.
+public func resumeAll()
+
+/// Invokes `complete` on all currently tracked tweens.
+public func completeAll()
+
+/// Invokes `kill` on all currently tracked tweens.
+public func killAll()
 ```
 
 ### Examples
@@ -98,17 +144,16 @@ Defaults.autoKillCompletedTweens = true
 let view = UIView()
 let tween = view.tween(to: .width(100.0), duration: 1.0)
 
-tween.invoke(.start)    // state becomes active
-tween.invoke(.pause)    // state becomes paused
-tween.invoke(.resume)   // state becomes active
-tween.invoke(.update)   // state remains active
-tween.invoke(.stop)     // state becomes inactive
-tween.invoke(.restart)  // state becomes active
-tween.invoke(.complete) // state becomes completed, then killed
-tween.invoke(.reset)    // state becomes new
-tween.invoke(.kill)     // state becomes killed
+tween.start()     // state becomes `active`
+tween.pause()     // state becomes `paused`
+tween.resume()    // state becomes `active`
+tween.stop()      // state becomes `inactive`
+tween.restart()   // state becomes `active`
+tween.complete()  // state becomes `completed`, then `killed`
+tween.revive()    // state becomes `new`
+tween.kill()      // state becomes `killed`
 
-Tweener.invokeStateChangeOnAllTweens(.kill)
+Tweener.pauseAll()
+Tweener.resumeAll()
+Tweener.killAll()
 ```
-
-Note that when a Tween is initialized or reset, it is added to the list of tracked Tweens managed by `STween.Tweener`. However, when a Tween is killed it is removed from the list.
