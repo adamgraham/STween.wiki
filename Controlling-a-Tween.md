@@ -6,7 +6,7 @@ A tween can only be in one state at any given time, as described by the `TweenSt
 
 ``` swift
 /// The state of a tween.
-public enum TweenState {
+enum TweenState {
 
     /// The state of a tween that is brand new or has just been revived.
     case new
@@ -114,25 +114,25 @@ When a tween is initialized or revived, it is added to the list of tracked tween
 
 ``` swift
 /// Invokes `start` on all currently tracked tweens.
-public func startAll()
+func startAll()
 
 /// Invokes `stop` on all currently tracked tweens.
-public func stopAll()
+func stopAll()
 
 /// Invokes `stop` on all currently tracked tweens.
-public func restartAll()
+func restartAll()
 
 /// Invokes `pause` on all currently tracked tweens.
-public func pauseAll()
+func pauseAll()
 
 /// Invokes `resume` on all currently tracked tweens.
-public func resumeAll()
+func resumeAll()
 
 /// Invokes `complete` on all currently tracked tweens.
-public func completeAll()
+func completeAll()
 
 /// Invokes `kill` on all currently tracked tweens.
-public func killAll()
+func killAll()
 ```
 
 ### Examples
