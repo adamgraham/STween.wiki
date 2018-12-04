@@ -26,7 +26,10 @@ enum TweenState {
 }
 ```
 
+### [Tween](https://adamgraham.github.io/STween/Protocols/Tween.html)
+
 A tween's current state can be retrieved from its `state` property.
+
 ``` swift
 /// The tween's current state, i.e., active, paused, etc.
 var state: TweenState { get }
@@ -36,8 +39,6 @@ let view = UIView()
 let tween = view.tween(to: .width(100.0), duration: 1.0)
 print(tween.state) // TweenState.new
 ```
-
-### [Tween](https://adamgraham.github.io/STween/Protocols/Tween.html)
 
 The state of a tween can be changed from calling the various state control methods defined in the `Tween` protocol. Depending on the current state of the tween, not all state control methods are successfully executed. For example, a tween cannot be started if it is already active.
 
