@@ -9,10 +9,10 @@ STween makes creating tween animations very simple. Regardless of how it is crea
 The easiest way to create a tween animation is to call the method `tween` on any object conforming to the `Tweenable` protocol. There is a method to animate a property from its current value **to** a desired value, and there is a method to animate a property **from** a desired value to its current value. Additionally, there are methods to allow for the animation of an array of properties.
 
 ``` swift
-func tween<Property: TweenableProperty>(to property: Property, duration: TimeInterval, completion: Callback? = nil) -> Tween
-func tween<Property: TweenableProperty>(to properties: [Property], duration: TimeInterval, completion: Callback? = nil) -> Tween
-func tween<Property: TweenableProperty>(from property: Property, duration: TimeInterval, completion: Callback? = nil) -> Tween
-func tween<Property: TweenableProperty>(from properties: [Property], duration: TimeInterval, completion: Callback? = nil) -> Tween
+func tween<Property: TweenableProperty>(to property: Property, duration: TimeInterval, completion: Tween.Callback? = nil) -> Tween
+func tween<Property: TweenableProperty>(to properties: [Property], duration: TimeInterval, completion: Tween.Callback? = nil) -> Tween
+func tween<Property: TweenableProperty>(from property: Property, duration: TimeInterval, completion: Tween.Callback? = nil) -> Tween
+func tween<Property: TweenableProperty>(from properties: [Property], duration: TimeInterval, completion: Tween.Callback? = nil) -> Tween
 ```
 ``` swift
 let view = UIView()
@@ -24,16 +24,16 @@ view.tween(from: [.width(100.0), .height(100.0)], duration: 1.0)
 
 ### [Tweener](https://adamgraham.github.io/STween/Classes/Tweener.html)
 
-The methods described above are merely a convenient way of creating a tween animation. Internally, those methods use the class `Tweener` to create the animation. This class stores and manages all tween animations, and it provides the more generic way of creating a tween via two static methods.
+The methods described above are merely a convenient way of creating a tween animation. Internally, those methods use the `Tweener` class to create the animation. This class stores and manages all tween animations, and it provides the more generic way of creating a tween via two methods.
 
 ``` swift
-static func animate<Property: TweenableProperty>(_ target: Property.Target, to properties: [Property], duration: TimeInterval, completion: Tween.Callback? = nil) -> Tween
-static func animate<Property: TweenableProperty>(_ target: Property.Target, from properties: [Property], duration: TimeInterval, completion: Tween.Callback? = nil) -> Tween
+func animate<Property: TweenableProperty>(_ target: Property.Target, to properties: [Property], duration: TimeInterval, completion: Tween.Callback? = nil) -> Tween
+func animate<Property: TweenableProperty>(_ target: Property.Target, from properties: [Property], duration: TimeInterval, completion: Tween.Callback? = nil) -> Tween
 ```
 ``` swift
 let view = UIView()
-Tweener.animate(view, to: [.width(100.0), .height(100.0)], duration: 1.0)
-Tweener.animate(view, from: [.width(100.0), .height(100.0)], duration: 1.0)
+Tweener.default.animate(view, to: [.width(100.0), .height(100.0)], duration: 1.0)
+Tweener.default.animate(view, from: [.width(100.0), .height(100.0)], duration: 1.0)
 ```
 
 ### Completion Events (Optional)
@@ -45,5 +45,5 @@ let view = UIView()
 let relayout = { view.layoutIfNeeded() }
 
 view.tween(to: .width(100.0), duration: 1.0, completion: relayout)
-Tweener.animate(view, from: [.height(100.0)], duration: 1.0, completion: relayout)
+Tweener.default.animate(view, from: [.height(100.0)], duration: 1.0, completion: relayout)
 ```
