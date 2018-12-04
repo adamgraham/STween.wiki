@@ -1,7 +1,8 @@
 Every time a tween changes state, an event callback is invoked. These callbacks allow for custom behaviors to occur during the various states of a tween's lifecycle.
 ``` swift
-/// The method signature of a "callback" closure. Callbacks are invoked upon completion
-/// of many different events, such as when a tween has finished animating.
+/// The method signature of a "callback" closure. Callbacks are invoked upon
+/// completion of many different events, such as when a tween has finished
+/// animating.
 typealias Callback = (Tween) -> Void
 ```
 
