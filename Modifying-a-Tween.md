@@ -1,32 +1,33 @@
-Once a Tween has been created there are a few properties that can be modified on it, as defined in the `STween.Tween` protocol. Usually these properties should be modified before the `Tween` object is started, otherwise undesired behaviors can result if modified while the Tween is active. To see how to modify a Tween's state, see the page on [Controlling a Tween](https://github.com/adamgraham/STween/wiki/Controlling-a-Tween).
+There are a few properties that can be modified once a tween has been created, as defined in the `Tween` protocol. Generally these properties should be modified before the animation is started, otherwise undesired behaviors may result if modified while the animation is active. To see how to modify a tween's state, see the page on [Controlling a Tween](https://github.com/adamgraham/STween/wiki/Controlling-a-Tween).
 
-### STween.Tween
+### [Tween](https://adamgraham.github.io/STween/Protocols/Tween.html)
 
 ``` swift
-/// The `Ease` represented by `self`.
+/// The `Ease` used to interpolate values.
 var ease: Ease { get set }
 ```
 
 ``` swift
-/// The state of `self` animating *to* the target property values (`false`) or
-/// *from* the target property values (`true`).
+/// The state of animating *to* the target property values (`false`) or *from* the target
+/// property values (`true`).
 ///
-/// **Note:** Has no effect once `self` is started.
+/// Assigning this will not take effect until the tween is started. If the tween has already
+/// been started, it must be restarted before taking effect.
 var reversed: Bool { get set }
 ```
 
 ``` swift
-/// The amount of time, in seconds, before `self` starts updating after
-/// starting.
+/// The amount of seconds before the tween starts updating after being started.
 ///
-/// **Note:** Assigning has no effect once `self` is started.
+/// Assigning this will not take effect until the tween is started. If the tween has already
+/// been started, it must be restarted before taking effect.
 var delay: TimeInterval { get set }
 ```
 
 ``` swift
-/// The total amount of time, in seconds, `self` is set to run.
+/// The amount of seconds the tween takes to complete.
 ///
-/// **Note:** Assigning while `self` is active may cause undesired behavior.
+/// Assigning this while the tween is active may cause undesired behavior.
 var duration: TimeInterval { get set }
 ```
 
