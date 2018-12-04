@@ -153,7 +153,7 @@ tween.complete()  // state becomes `completed`, then `killed`
 tween.revive()    // state becomes `new`
 tween.kill()      // state becomes `killed`
 
-Tweener.pauseAll()
-Tweener.resumeAll()
-Tweener.killAll()
+Tweener.default.pauseAll()
+Tweener.default.resumeAll()
+Tweener.default.killAll()
 ```
