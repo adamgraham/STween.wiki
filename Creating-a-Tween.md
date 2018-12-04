@@ -44,6 +44,9 @@ Every method of creating a tween allows for an optional completion closure that 
 let view = UIView()
 let relayout = { view.layoutIfNeeded() }
 
+// using `Tweenable`
 view.tween(to: .width(100.0), duration: 1.0, completion: relayout)
+
+// using `Tweener`
 Tweener.default.animate(view, from: [.height(100.0)], duration: 1.0, completion: relayout)
 ```
