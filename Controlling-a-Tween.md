@@ -26,6 +26,17 @@ enum TweenState {
 }
 ```
 
+A tween's current state can be retrieved from its `state` property.
+``` swift
+/// The tween's current state, i.e., active, paused, etc.
+var state: TweenState { get }
+```
+``` swift
+let view = UIView()
+let tween = view.tween(to: .width(100.0), duration: 1.0)
+print(tween.state) // TweenState.new
+```
+
 ### [Tween](https://adamgraham.github.io/STween/Protocols/Tween.html)
 
 The state of a tween can be changed from calling the various state control methods defined in the `Tween` protocol. Depending on the current state of the tween, not all state control methods are successfully executed. For example, a tween cannot be started if it is already active.
@@ -108,6 +119,23 @@ The state of a tween can be changed from calling the various state control metho
 @discardableResult func revive() -> Bool
 ```
 
+``` swift
+Defaults.autoStartTweens = false
+Defaults.autoKillCompletedTweens = true
+
+let view = UIView()
+let tween = view.tween(to: .width(100.0), duration: 1.0)
+
+tween.start()     // state becomes `active`
+tween.pause()     // state becomes `paused`
+tween.resume()    // state becomes `active`
+tween.stop()      // state becomes `inactive`
+tween.restart()   // state becomes `active`
+tween.complete()  // state becomes `completed`, then `killed`
+tween.revive()    // state becomes `new`
+tween.kill()      // state becomes `killed`
+```
+
 ### [Tweener](https://adamgraham.github.io/STween/Classes/Tweener.html)
 
 When a tween is initialized or revived, it is added to the list of tracked tweens managed by the `Tweener` class. However, when a tween is killed it is removed from the list. If you are looking to alter the state of all tracked tweens at the same time, you can use the global state control methods defined in the `Tweener` class.
@@ -135,25 +163,12 @@ func completeAll()
 func killAll()
 ```
 
-### Examples
-
 ``` swift
-Defaults.autoStartTweens = false
-Defaults.autoKillCompletedTweens = true
-
-let view = UIView()
-let tween = view.tween(to: .width(100.0), duration: 1.0)
-
-tween.start()     // state becomes `active`
-tween.pause()     // state becomes `paused`
-tween.resume()    // state becomes `active`
-tween.stop()      // state becomes `inactive`
-tween.restart()   // state becomes `active`
-tween.complete()  // state becomes `completed`, then `killed`
-tween.revive()    // state becomes `new`
-tween.kill()      // state becomes `killed`
-
+Tweener.default.startAll()
+Tweener.default.stopAll()
+Tweener.default.restartAll()
 Tweener.default.pauseAll()
 Tweener.default.resumeAll()
+Tweener.default.completeAll()
 Tweener.default.killAll()
 ```
