@@ -31,12 +31,30 @@ var delay: TimeInterval { get set }
 var duration: TimeInterval { get set }
 ```
 
-### Examples
-
 ``` swift
 let view = UIView()
 let tween = view.tween(to: .width(100.0), duration: 1.0)
 tween.reversed = true
 tween.ease = .backIn
 tween.delay = 0.5
+```
+
+### Property Chaining
+
+Another way of assigning properties on a tween is to use query method chaining, an extension provided to the `Tween` protocol. This allows multiple properties to be set on the tween in a simple and readable way without having to store the tween in a variable.
+``` swift
+extension Tween {
+
+    @discardableResult func set(ease: Ease) -> Tween
+    @discardableResult func set(delay: TimeInterval) -> Tween
+    @discardableResult func set(duration: TimeInterval) -> Tween
+    @discardableResult func set(reversed: Bool) -> Tween
+
+}
+```
+``` swift
+let view = UIView()
+view.tween(to: .width(100.0), duration: 1.0)
+    .set(ease: .backIn)
+    .set(delay: 0.5)
 ```
