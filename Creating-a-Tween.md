@@ -21,6 +21,13 @@ view.tween(to: [.width(100.0), .height(100.0)], duration: 1.0)
 view.tween(from: .width(100.0), duration: 1.0)
 view.tween(from: [.width(100.0), .height(100.0)], duration: 1.0)
 ```
+Optional completion closure.
+``` swift
+let view = UIView()
+let completion = { print(view.frame) }
+view.tween(to: .width(100.0), duration: 1.0, completion: completion)
+view.tween(from: .width(100.0), duration: 1.0, completion: completion)
+```
 
 ### [Tweener](https://adamgraham.github.io/STween/Classes/Tweener.html)
 
@@ -35,18 +42,10 @@ let view = UIView()
 Tweener.default.animate(view, to: [.width(100.0), .height(100.0)], duration: 1.0)
 Tweener.default.animate(view, from: [.width(100.0), .height(100.0)], duration: 1.0)
 ```
-
-### Completion Events (Optional)
-
-Every method of creating a tween allows for an optional completion closure that will be invoked when the animation is finished.
-
+Optional completion closure.
 ``` swift
 let view = UIView()
-let relayout = { view.layoutIfNeeded() }
-
-// using `Tweenable`
-view.tween(to: .width(100.0), duration: 1.0, completion: relayout)
-
-// using `Tweener`
-Tweener.default.animate(view, from: [.height(100.0)], duration: 1.0, completion: relayout)
+let completion = { print(view.frame) }
+Tweener.default.animate(view, to: [.width(100.0), .height(100.0)], duration: 1.0, completion: completion)
+Tweener.default.animate(view, from: [.width(100.0), .height(100.0)], duration: 1.0, completion: completion)
 ```
