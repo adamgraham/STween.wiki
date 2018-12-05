@@ -41,27 +41,32 @@ tween.delay = 0.5
 
 ### Method Chaining
 
-Another way of assigning properties on a tween is to use method chaining, an extension provided to the `Tween` protocol. This allows multiple properties to be set on the tween in a simple and readable way without having to store the tween in a variable.
+Another way of assigning properties on a tween is to use method chaining, an extension provided to the `Tween` protocol. This allows multiple properties to be assigned in a single statement without requiring a variable to store the intermediate results.
+
 ``` swift
 /// Assigns a value to the `ease` property of the tween and returns it for
 /// additional chaining.
 @discardableResult func set(ease: Ease) -> Tween
 ```
-``` swift
-/// Assigns a value to the `delay` property of the tween and returns it for
-/// additional chaining.
-@discardableResult func set(delay: TimeInterval) -> Tween
-```
-``` swift
-/// Assigns a value to the `duration` property of the tween and returns it for
-/// additional chaining.
-@discardableResult func set(duration: TimeInterval) -> Tween
-```
+
 ``` swift
 /// Assigns a value to the `reversed` property of the tween and returns it for
 /// additional chaining.
 @discardableResult func set(reversed: Bool) -> Tween
 ```
+
+``` swift
+/// Assigns a value to the `delay` property of the tween and returns it for
+/// additional chaining.
+@discardableResult func set(delay: TimeInterval) -> Tween
+```
+
+``` swift
+/// Assigns a value to the `duration` property of the tween and returns it for
+/// additional chaining.
+@discardableResult func set(duration: TimeInterval) -> Tween
+```
+
 ``` swift
 let view = UIView()
 view.tween(to: .width(100.0), duration: 1.0)
