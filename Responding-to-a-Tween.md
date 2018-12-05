@@ -58,40 +58,40 @@ tween.onUpdate = {
 Another way of assigning callbacks on a tween is to use method chaining, an extension provided to the `Tween` protocol. This allows multiple properties to be assigned in a single statement without requiring a variable to store the intermediate results.
 
 ``` swift
-/// Assigns a callback to the `onUpdate` property of the tween and returns the tween
-/// for additional chaining.
+/// Assigns a callback to the `onUpdate` property of the tween and returns the
+/// tween for additional chaining.
 @discardableResult func set(onUpdate callback: @escaping Callback) -> Tween
 
-/// Assigns a callback to the `onStart` property of the tween and returns the tween
-/// for additional chaining.
+/// Assigns a callback to the `onStart` property of the tween and returns the
+/// tween for additional chaining.
 @discardableResult func set(onStart callback: @escaping Callback) -> Tween
 
-/// Assigns a callback to the `onStop` property of the tween and returns the tween
-/// for additional chaining.
+/// Assigns a callback to the `onStop` property of the tween and returns the
+/// tween for additional chaining.
 @discardableResult func set(onStop callback: @escaping Callback) -> Tween
 
-/// Assigns a callback to the `onRestart` property of the tween and returns the tween
-/// for additional chaining.
+/// Assigns a callback to the `onRestart` property of the tween and returns the
+/// tween for additional chaining.
 @discardableResult func set(onRestart callback: @escaping Callback) -> Tween
 
-/// Assigns a callback to the `onPause` property of the tween and returns the tween
-/// for additional chaining.
+/// Assigns a callback to the `onPause` property of the tween and returns the
+/// tween for additional chaining.
 @discardableResult func set(onPause callback: @escaping Callback) -> Tween
 
-/// Assigns a callback to the `onResume` property of the tween and returns the tween
-/// for additional chaining.
+/// Assigns a callback to the `onResume` property of the tween and returns the
+/// tween for additional chaining.
 @discardableResult func set(onResume callback: @escaping Callback) -> Tween
 
-/// Assigns a callback to the `onComplete` property of the tween and returns the tween
-/// for additional chaining.
+/// Assigns a callback to the `onComplete` property of the tween and returns the
+/// tween for additional chaining.
 @discardableResult func set(onComplete callback: @escaping Callback) -> Tween
 
-/// Assigns a callback to the `onKill` property of the tween and returns the tween
-/// for additional chaining.
+/// Assigns a callback to the `onKill` property of the tween and returns the
+/// tween for additional chaining.
 @discardableResult func set(onKill callback: @escaping Callback) -> Tween
 
-/// Assigns a callback to the `onRevive` property of the tween and returns the tween
-/// for additional chaining.
+/// Assigns a callback to the `onRevive` property of the tween and returns the
+/// tween for additional chaining.
 @discardableResult func set(onRevive callback: @escaping Callback) -> Tween
 ```
 
