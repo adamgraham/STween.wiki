@@ -5,25 +5,20 @@ By default, any tween that is created is automatically started after initializat
 A tween can only be in one state at any given time, as described by the `TweenState` enum.
 
 ``` swift
-/// The state of a tween.
-enum TweenState {
-
-    /// The state of a tween that is brand new or has just been revived.
-    case new
-    /// The state of a tween that has been stopped and is no longer updating.
-    case inactive
-    /// The state of a tween that has been started and is currently updating.
-    case active
-    /// The state of a tween that is about to start but is waiting for its delay to elapse.
-    case delayed
-    /// The state of a tween that has been started but is paused.
-    case paused
-    /// The state of a tween that has been completed.
-    case completed
-    /// The state of a tween that has been killed.
-    case killed
-
-}
+/// The state of a tween that is brand new or has just been revived.
+case new
+/// The state of a tween that has been stopped and is no longer updating.
+case inactive
+/// The state of a tween that has been started and is currently updating.
+case active
+/// The state of a tween that is about to start but is waiting for its delay to elapse.
+case delayed
+/// The state of a tween that has been started but is paused.
+case paused
+/// The state of a tween that has been completed.
+case completed
+/// The state of a tween that has been killed.
+case killed
 ```
 
 ### [Tween](https://adamgraham.github.io/STween/Protocols/Tween.html)
@@ -43,81 +38,49 @@ print(tween.state) // TweenState.new
 The state of a tween can be changed from calling the various state control methods defined in the `Tween` protocol. Depending on the current state of the tween, not all state control methods are successfully executed. For example, a tween cannot be started if it is already active.
 
 ``` swift
-/**
- Starts the tween for updates, putting it in an `active` state from its beginning values.
+/// Starts the tween for updates, putting it in an `active` state from its beginning values.
+///
+/// The tween can only be started if it's in a `new` or `inactive` state.
+func start() -> Bool
 
- The tween can only be started if it's in a `new` or `inactive` state.
+/// Stops the tween from updating, putting it in an `inactive` state.
+///
+/// The tween can only be stopped if it's in an `active`, `delayed`, or `paused` state.
+func stop() -> Bool
 
- - Returns: `true` if the tween is successfully started.
- */
-@discardableResult func start() -> Bool
+/// Stops the tween, then immediately starts it over again.
+///
+/// The tween can only be restarted if it's *not* in a `killed` state.
+func restart() -> Bool
 
-/**
- Stops the tween from updating, putting it in an `inactive` state.
+/// Pauses the tween, maintaining its current progress.
+///
+/// The tween can only be paused if it's in an `active` or `delayed` state.
+func pause() -> Bool
 
- The tween can only be stopped if it's in an `active`, `delayed`, or `paused` state.
+/// Resumes the tween, continuing where it left off before being paused.
+///
+/// The tween can only be resumed if it's in a `paused` state.
+func resume() -> Bool
 
- - Returns: `true` if the tween is successfully stopped.
- */
-@discardableResult func stop() -> Bool
+/// Completes updates on the tween, jumping to its ending values if not already there.
+///
+/// The tween can only be completed if it's *not* already in a `complete` state and not in a
+/// `killed` state. The tween will automatically be killed if `Defaults.autoKillCompletedTweens`
+/// is `true`.
+func complete() -> Bool
 
-/**
- Stops the tween, then immediately starts it over again.
+/// Kills the tween in place, halting at its current values, and removes it from `Tweener`'s
+/// list of tracked tweens.
+///
+/// The tween can only be killed if it's *not* already in a `killed` state.ed.
+func kill() -> Bool
 
- The tween can only be restarted if it's *not* in a `killed` state.
-
- - Returns: `true` if the tween is successfully restarted.
- */
-@discardableResult func restart() -> Bool
-
-/**
- Pauses the tween, maintaining its current progress.
-
- The tween can only be paused if it's in an `active` or `delayed` state.
-
- - Returns: `true` if the tween is successfully paused.
- */
-@discardableResult func pause() -> Bool
-
-/**
- Resumes the tween, continuing where it left off before being paused.
-
- The tween can only be resumed if it's in a `paused` state.
-
- - Returns: `true` if the tween is successfully resumed.
- */
-@discardableResult func resume() -> Bool
-
-/**
- Completes updates on the tween, jumping to its ending values if not already there.
-
- The tween can only be completed if it's *not* already in a `complete` state and not in a
- `killed` state. The tween will automatically be killed if `Defaults.autoKillCompletedTweens`
- is `true`.
-
- - Returns: `true` if the tween is successfully completed.
- */
-@discardableResult func complete() -> Bool
-
-/**
- Kills the tween in place, haulting at its current values, and removes it from `Tweener`'s
- list of tracked tweens.
-
- The tween can only be killed if it's *not* already in a `killed` state.
-
- - Returns: `true` if the tween is successfully killed.
- */
-@discardableResult func kill() -> Bool
-
-/**
- Revives the tween, putting it in a `new` state, and re-adds it to `Tweener`'s list of tracked
- tweens.
-
- The tween can only be revived if it's in a `killed` state.
-
- - Returns: `true` if the tween is successfully revived.
- */
-@discardableResult func revive() -> Bool
+/// Revives the tween, putting it in a `new` state, and re-adds it to `Tweener`'s list of tracked
+/// tweens.
+///
+/// The tween can only be revived if it's in a `killed` state.
+func revive() -> Bool
 ```
 
 ``` swift
