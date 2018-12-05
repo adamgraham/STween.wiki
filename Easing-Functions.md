@@ -1,4 +1,5 @@
-Easing functions calculate the value between a starting and ending position at a specific point in time. In simpler terms, these functions determine what path is used to get from point "A" to point "B".
+Easing functions calculate the number between a start and end value at a specific point in time.
+In simpler terms, an easing function determines the path/motion used to get from point **A** to point **B**.
 
 > "The aspect of time is crucial to motion — things change over time.
 > Nothing can move in “zero time”, or be in two places at once. In other
@@ -12,25 +13,28 @@ Easing functions calculate the value between a starting and ending position at a
 
 ### Method Definition
 
-Easing functions are defined using the typealias shown below. They use generics to allow for native support of any `FloatingPoint` number, reducing the overall number of type casts and improving performance.
+Easing functions are declared according to the typealias shown below. They use generics to allow for native support of any `InterpolatableNumber`, reducing the overall number of type casts and improving performance.
 ``` swift
-/**
- A method to calculate a value between a starting and ending position at 
- a specific point in time.
+enum EaseFunction<Number: InterpolatableNumber> {
 
- - Parameters:
-    - b: The start value (b = begin).
-    - c: The change in value (c = change).
-    - t: The amount of time elapsed since the start of the ease (t = time).
-    - d: The total amount of time the ease will run (d = duration).
+    /**
+     Calculates the number between a start and end value at a specific point in time.
 
- - Returns: The value at a specific point in time from the start value.
- */
-internal typealias EaseFunction<Number: FloatingPoint> = (
-    _ b: Number,
-    _ c: Number,
-    _ t: Number,
-    _ d: Number) -> Number
+     - Parameters:
+         - b: The start value (b = begin).
+         - c: The change in value (c = change).
+         - t: The elapsed time of the ease (t = time).
+         - d: The duration of the ease (d = duration).
+
+     - Returns: The number between the start and end value at a specific point in time.
+     */
+    typealias Definition = (
+        _ b: Number,
+        _ c: Number,
+        _ t: Number,
+        _ d: Number) -> Number
+
+}
 ```
 
 ### Function References
