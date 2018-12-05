@@ -38,17 +38,20 @@ print(tween.state) // TweenState.new
 The state of a tween can be changed from calling the various state control methods defined in the `Tween` protocol. Depending on the current state of the tween, not all state control methods are successfully executed. For example, a tween cannot be started if it is already active.
 
 ``` swift
-/// Starts the tween for updates, putting it in an `active` state from its beginning values.
+/// Starts the tween for updates, putting it in an `active` state from its
+/// beginning values.
 ///
 /// The tween can only be started if it's in a `new` or `inactive` state.
 func start() -> Bool
 
 /// Stops the tween from updating, putting it in an `inactive` state.
 ///
-/// The tween can only be stopped if it's in an `active`, `delayed`, or `paused` state.
+/// The tween can only be stopped if it's in an `active`, `delayed`, or
+/// `paused` state.
 func stop() -> Bool
 
-/// Stops the tween, then immediately starts it over again.
+/// Stops the tween, then immediately starts it over again from the
+/// beginning.
 ///
 /// The tween can only be restarted if it's *not* in a `killed` state.
 func restart() -> Bool
@@ -63,21 +66,22 @@ func pause() -> Bool
 /// The tween can only be resumed if it's in a `paused` state.
 func resume() -> Bool
 
-/// Completes updates on the tween, jumping to its ending values if not already there.
+/// Completes updates on the tween, jumping to its ending values if not
+/// already there.
 ///
-/// The tween can only be completed if it's *not* already in a `complete` state and not in a
-/// `killed` state. The tween will automatically be killed if `Defaults.autoKillCompletedTweens`
-/// is `true`.
+/// The tween can only be completed if it's *not* already in a `complete`
+/// state and not in a `killed` state. The tween will automatically be killed
+/// if `Defaults.autoKillCompletedTweens` is `true`.
 func complete() -> Bool
 
-/// Kills the tween in place, halting at its current values, and removes it from `Tweener`'s
-/// list of tracked tweens.
+/// Kills the tween in place, halting at its current values, and removes it
+/// from `Tweener`'s list of tracked tweens.
 ///
-/// The tween can only be killed if it's *not* already in a `killed` state.ed.
+/// The tween can only be killed if it's *not* already in a `killed` state.
 func kill() -> Bool
 
-/// Revives the tween, putting it in a `new` state, and re-adds it to `Tweener`'s list of tracked
-/// tweens.
+/// Revives the tween, putting it in a `new` state, and re-adds it to
+/// `Tweener`'s list of tracked tweens.
 ///
 /// The tween can only be revived if it's in a `killed` state.
 func revive() -> Bool
