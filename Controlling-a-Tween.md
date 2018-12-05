@@ -50,8 +50,7 @@ func start() -> Bool
 /// `paused` state.
 func stop() -> Bool
 
-/// Stops the tween, then immediately starts it over again from the
-/// beginning.
+/// Stops the tween, then immediately starts it over again from the beginning.
 ///
 /// The tween can only be restarted if it's *not* in a `killed` state.
 func restart() -> Bool
