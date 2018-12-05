@@ -42,48 +42,55 @@ The state of a tween can be changed from calling the various state control metho
 /// beginning values.
 ///
 /// The tween can only be started if it's in a `new` or `inactive` state.
-func start() -> Bool
-
+@discardableResult func start() -> Bool
+```
+``` swift
 /// Stops the tween from updating, putting it in an `inactive` state.
 ///
 /// The tween can only be stopped if it's in an `active`, `delayed`, or
 /// `paused` state.
-func stop() -> Bool
-
+@discardableResult func stop() -> Bool
+```
+``` swift
 /// Stops the tween, then immediately starts it over again from the beginning.
 ///
 /// The tween can only be restarted if it's *not* in a `killed` state.
-func restart() -> Bool
-
+@discardableResult func restart() -> Bool
+```
+``` swift
 /// Pauses the tween, maintaining its current progress.
 ///
 /// The tween can only be paused if it's in an `active` or `delayed` state.
-func pause() -> Bool
-
+@discardableResult func pause() -> Bool
+```
+``` swift
 /// Resumes the tween, continuing where it left off before being paused.
 ///
 /// The tween can only be resumed if it's in a `paused` state.
-func resume() -> Bool
-
+@discardableResult func resume() -> Bool
+```
+``` swift
 /// Completes updates on the tween, jumping to its ending values if not
 /// already there.
 ///
 /// The tween can only be completed if it's *not* already in a `complete`
 /// state and not in a `killed` state. The tween will automatically be killed
 /// if `Defaults.autoKillCompletedTweens` is `true`.
-func complete() -> Bool
-
+@discardableResult func complete() -> Bool
+```
+``` swift
 /// Kills the tween in place, halting at its current values, and removes it
 /// from `Tweener`'s list of tracked tweens.
 ///
 /// The tween can only be killed if it's *not* already in a `killed` state.
-func kill() -> Bool
-
+@discardableResult func kill() -> Bool
+```
+``` swift
 /// Revives the tween, putting it in a `new` state, and re-adds it to
 /// `Tweener`'s list of tracked tweens.
 ///
 /// The tween can only be revived if it's in a `killed` state.
-func revive() -> Bool
+@discardableResult func revive() -> Bool
 ```
 
 ``` swift
