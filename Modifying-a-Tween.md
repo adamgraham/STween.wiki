@@ -39,9 +39,9 @@ tween.ease = .backIn
 tween.delay = 0.5
 ```
 
-### Property Chaining
+### Method Chaining
 
-Another way of assigning properties on a tween is to use query method chaining, an extension provided to the `Tween` protocol. This allows multiple properties to be set on the tween in a simple and readable way without having to store the tween in a variable.
+Another way of assigning properties on a tween is to use method chaining, an extension provided to the `Tween` protocol. This allows multiple properties to be set on the tween in a simple and readable way without having to store the tween in a variable.
 ``` swift
 /// Assigns a value to the `ease` property of the tween and returns it for
 /// additional chaining.
