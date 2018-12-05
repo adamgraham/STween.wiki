@@ -2,7 +2,7 @@ In order to animate data values, a type must conform to the `Interpolatable` pro
 
 ### [Interpolatable](https://adamgraham.github.io/STween/Protocols/Interpolatable.html)
 
-The `interpolate` method of the `Interpolatable` protocol works as a bridge between the animating object and the functions defined in the `EasingFunction` enum. For each property on the data type that needs to be interpolated, the start and end value is passed to the easing function along with a duration and elapsed time. The elapsed time divided over the duration acts a percentage, which is then used to get the resulting interpolated value between the start and end value. Transform these interpolated values into the desired data type, then it can be applied back to the object being animated.
+The `interpolate` method of the `Interpolatable` protocol works as a bridge between the animating object and the functions defined in the `EasingFunction` enum (see [this page](https://github.com/adamgraham/STween/wiki/Easing-Functions) for more information). For each property on the data type that needs to be interpolated, the start and end value is passed to the easing function along with a duration and elapsed time. The elapsed time divided over the duration acts a percentage, which is then used to get the resulting interpolated value between the start and end value. Transform these interpolated values into the desired data type, then it can be applied back to the object being animated.
 
 ``` swift
 /**
