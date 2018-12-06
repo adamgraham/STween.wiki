@@ -13,7 +13,7 @@ In simpler terms, an easing function determines the path/motion used to get from
 
 ### Method Definition
 
-Easing functions are declared according to the typealias shown below. They use generics to allow for native support of any `InterpolatableNumber`, reducing the overall number of type casts and improving performance.
+Easing functions are declared according to the type alias shown below. Any floating-point value conforming to the `InterpolatableNumber` protocol can be used with the easing functions. This acts as a type constraint on every easing function in order to eliminate type casts and improve performance.
 ``` swift
 enum EaseFunction<Number: InterpolatableNumber> {
 
