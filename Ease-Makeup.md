@@ -18,7 +18,7 @@ These two properties are mapped to an `EaseFunction` that is used when animating
 ### [EaseClassification](https://adamgraham.github.io/STween/Enums/EaseClassification.html)
 
 ``` swift
-public enum EaseClassification {
+enum EaseClassification {
 
     /// A "linear" algorithmic classification – a 1st degree polynomial.
     ///
@@ -62,7 +62,7 @@ public enum EaseClassification {
 
 ``` swift
 /// The acceleration pattern of an ease.
-public enum EaseCurve {
+enum EaseCurve {
 
     /// No acceleration pattern, i.e., linear.
     case none
