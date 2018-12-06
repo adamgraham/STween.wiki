@@ -47,5 +47,5 @@ enum EaseFunction<Number: InterpolatableNumber> {
 - Exponential: [In](https://easings.net/#easeInExpo), [Out](https://easings.net/#easeOutExpo), [InOut](https://easings.net/#easeInOutExpo)
 - Circular: [In](https://easings.net/#easeInCirc), [Out](https://easings.net/#easeOutCirc), [InOut](https://easings.net/#easeInOutCirc)
 - Back: [In](https://easings.net/#easeInBack), [Out](https://easings.net/#easeOutBack), [InOut](https://easings.net/#easeInOutBack)
-- Elastic: [In](https://easings.net/#easeInElastic), [Out](https://easings.net/#easeOutElastic), [InOut](https://easings.net/#easeInElastic)
+- Elastic: [In](https://easings.net/#easeInElastic), [Out](https://easings.net/#easeOutElastic), [InOut](https://easings.net/#easeInOutElastic)
 - Bounce: [In](https://easings.net/#easeInBounce), [Out](https://easings.net/#easeOutBounce), [InOut](https://easings.net/#easeInOutBounce)
