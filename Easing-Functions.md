@@ -39,8 +39,6 @@ enum EaseFunction<Number: InterpolatableNumber> {
 
 ### Function References
 
-All the easing functions are defined in the `STween.EaseFunctions` class.
-
 - [Linear](https://github.com/adamgraham/STween/wiki/Easing-Functions:-Linear)
 - [Sinusoidal](https://github.com/adamgraham/STween/wiki/Easing-Functions:-Sinusoidal)
 - [Cubic](https://github.com/adamgraham/STween/wiki/Easing-Functions:-Cubic)
