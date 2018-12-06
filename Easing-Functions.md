@@ -53,7 +53,7 @@ y = mx + b
 - `x` is the variable, the percentage of time (elapsed / duration)
 - `b` is the y-intercept, the offset, the start value
 
-### Visual References
+### [Visual References](https://easings.net/)
 
 - Sinusoidal: [In](https://easings.net/#easeInSine), [Out](https://easings.net/#easeOutSine), [InOut](https://easings.net/#easeInOutSine)
 - Cubic: [In](https://easings.net/#easeInCubic), [Out](https://easings.net/#easeOutCubic), [InOut](https://easings.net/#easeInOutCubic)
