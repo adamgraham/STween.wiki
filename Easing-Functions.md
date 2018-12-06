@@ -37,6 +37,28 @@ enum EaseFunction<Number: InterpolatableNumber> {
 }
 ```
 
+### Breaking it down
+
+The simplest easing function is that of linear interpolation, but most easing functions follow the same structure with different levels of added complexity.
+
+``` swift
+return (c * t/d) + b
+```
+
+- `c` is the change in value (end value - start value)
+- `t/d` is a percentage of time – how far along is the interpolation (elapsed / duration)
+- `b` is the start value
+
+Another way of looking at this is through the linear equation. You can see that it follows an identical structure.
+
+```
+y = mx + b
+```
+
+- `m` is the slope, the change in value (end value - start value)
+- `x` is the variable, the percentage of time (elapsed / duration)
+- `b` is the y-intercept, the offset, the start value
+
 ### Visual References
 
 - Sinusoidal: [In](https://easings.net/#easeInSine), [Out](https://easings.net/#easeOutSine), [InOut](https://easings.net/#easeInOutSine)
