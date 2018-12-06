@@ -9,7 +9,7 @@ Welcome to the STween wiki! See the below pages for detailed documentation and u
 - Interpolation
   - [Understanding Interpolation](https://github.com/adamgraham/STween/wiki/Understanding-Interpolation)
 - Easing
-  - [Ease Makeup]()
+  - [Ease Makeup](https://github.com/adamgraham/STween/wiki/Ease-Makeup)
   - [Easing Functions](https://github.com/adamgraham/STween/wiki/Easing-Functions)
 
 ### API Documentation
