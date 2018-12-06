@@ -7,7 +7,7 @@ In simpler terms, an easing function determines the path used to get from point 
 
 ### [EaseFunction](https://adamgraham.github.io/STween/Enums/EaseFunction.html)
 
-Easing functions are declared according to definition shown below. Any floating-point value conforming to the `InterpolatableNumber` protocol can be used with the easing functions. This acts as a type constraint on every easing function in order to eliminate type casts and improve performance.
+Easing functions are declared according to the definition shown below. Any floating-point value conforming to the `InterpolatableNumber` protocol can be used with the easing functions. This acts as a type constraint on every easing function in order to eliminate type casts and improve performance.
 ``` swift
 enum EaseFunction<Number: InterpolatableNumber> {
 
