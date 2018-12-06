@@ -37,16 +37,15 @@ enum EaseFunction<Number: InterpolatableNumber> {
 }
 ```
 
-### Function References
+### Visual References
 
-- [Linear](https://github.com/adamgraham/STween/wiki/Easing-Functions:-Linear)
-- [Sinusoidal](https://github.com/adamgraham/STween/wiki/Easing-Functions:-Sinusoidal)
-- [Cubic](https://github.com/adamgraham/STween/wiki/Easing-Functions:-Cubic)
-- [Quadratic](https://github.com/adamgraham/STween/wiki/Easing-Functions:-Quadratic)
-- [Quartic](https://github.com/adamgraham/STween/wiki/Easing-Functions:-Quartic)
-- [Quintic](https://github.com/adamgraham/STween/wiki/Easing-Functions:-Quintic)
-- [Exponential](https://github.com/adamgraham/STween/wiki/Easing-Functions:-Exponential)
-- [Circular](https://github.com/adamgraham/STween/wiki/Easing-Functions:-Circular)
-- [Back](https://github.com/adamgraham/STween/wiki/Easing-Functions:-Back)
-- [Elastic](https://github.com/adamgraham/STween/wiki/Easing-Functions:-Elastic)
-- [Bounce](https://github.com/adamgraham/STween/wiki/Easing-Functions:-Bounce)
+- Sinusoidal: [In](https://easings.net/#easeInSine), [Out](https://easings.net/#easeOutSine), [InOut](https://easings.net/#easeInOutSine)
+- Cubic: [In](https://easings.net/#easeInCubic), [Out](https://easings.net/#easeOutCubic), [InOut](https://easings.net/#easeInOutCubic)
+- Quadratic: [In](https://easings.net/#easeInQuad), [Out](https://easings.net/#easeOutQuad), [InOut](https://easings.net/#easeInOutQuad)
+- Quartic: [In](https://easings.net/#easeInQuart), [Out](https://easings.net/#easeOutQuart), [InOut](https://easings.net/#easeInOutQuart)
+- Quintic: [In](https://easings.net/#easeInQuint), [Out](https://easings.net/#easeOutQuint), [InOut](https://easings.net/#easeInOutQuint)
+- Exponential: [In](https://easings.net/#easeInExpo), [Out](https://easings.net/#easeOutExpo), [InOut](https://easings.net/#easeInOutExpo)
+- Circular: [In](https://easings.net/#easeInCirc), [Out](https://easings.net/#easeOutCirc), [InOut](https://easings.net/#easeInOutCirc)
+- Back: [In](https://easings.net/#easeInBack), [Out](https://easings.net/#easeOutBack), [InOut](https://easings.net/#easeInOutBack)
+- Elastic: [In](https://easings.net/#easeInElastic), [Out](https://easings.net/#easeOutElastic), [InOut](https://easings.net/#easeInElastic)
+- Bounce: [In](https://easings.net/#easeInBounce), [Out](https://easings.net/#easeOutBounce), [InOut](https://easings.net/#easeInOutBounce)
