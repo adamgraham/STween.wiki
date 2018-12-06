@@ -1,8 +1,8 @@
+An `Ease` is a data type comprised of two properties, an algorithmic classification and an acceleration pattern, which together describe a function that calculates position over time, providing the sense of motion.
+
 > Nothing in nature moves linearly from one point to another. In reality, things tend to accelerate or decelerate as they move. Our brains are wired to expect this kind of motion, so when animating you should use this to your advantage. Natural motion makes your users feel more comfortable with your apps, which in turn leads to a better overall experience. \- [Paul Lewis](https://developers.google.com/web/fundamentals/design-and-ux/animations/the-basics-of-easing)
 
 ### [Ease](https://adamgraham.github.io/STween/Structs/Ease.html)
-
-An `Ease` is a data type comprised of two properties, an algorithmic classification and an acceleration pattern, which together describe a function that calculates position over time, providing the sense of motion.
 
 ``` swift
 struct Ease {
@@ -15,7 +15,7 @@ struct Ease {
 }
 ```
 
-These two properties are mapped to an `EaseFunction` that is used when animating and interpolating values. More information on easing functions [here](https://github.com/adamgraham/STween/wiki/Easing-Functions). See below for the different types of algorithmic classifications and acceleration curves.
+These two properties are mapped to an `EaseFunction` that is used when animating and interpolating values. More information on easing functions [here](https://github.com/adamgraham/STween/wiki/Easing-Functions). See below for the different types of algorithmic classifications and acceleration curves, and visit [easings.net](https://easings.net/) for a visualization of each type of ease.
 
 ### [EaseClassification](https://adamgraham.github.io/STween/Enums/EaseClassification.html)
 
