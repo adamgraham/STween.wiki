@@ -1,4 +1,6 @@
-In order to animate data values, a type must conform to the `Interpolatable` protocol. This protocol provides the necessary interpolation functionality to calculate the value between a start and end value at a specific point in time. Interpolating a new value every update cycle over a period of time creates a smooth animation of the data. The unique thing about this protocol is that it can be applied to any data type comprised of numbers, thus allowing for the animation of many types of objects.
+In order to animate data values, a type must conform to the `Interpolatable` protocol. This protocol provides the necessary interpolation functionality to calculate the value between a start and end value at a specific point in time.
+
+Interpolating a new value every update cycle over a period of time creates a smooth animation of the data. The unique aspect of this protocol is that it can be applied to any data type comprised of numbers, thus allowing for the animation of many types of objects.
 
 ### [Interpolatable](https://adamgraham.github.io/STween/Protocols/Interpolatable.html)
 
