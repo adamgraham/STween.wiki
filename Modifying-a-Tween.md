@@ -47,21 +47,15 @@ Another way of assigning properties on a tween is to use method chaining, an ext
 /// Assigns a value to the `ease` property of the tween and returns the
 /// tween for additional chaining.
 @discardableResult func set(ease: Ease) -> Tween
-```
 
-``` swift
 /// Assigns a value to the `reversed` property of the tween and returns the
 /// tween for additional chaining.
 @discardableResult func set(reversed: Bool) -> Tween
-```
 
-``` swift
 /// Assigns a value to the `delay` property of the tween and returns the
 /// tween for additional chaining.
 @discardableResult func set(delay: TimeInterval) -> Tween
-```
 
-``` swift
 /// Assigns a value to the `duration` property of the tween and returns the
 /// tween for additional chaining.
 @discardableResult func set(duration: TimeInterval) -> Tween
