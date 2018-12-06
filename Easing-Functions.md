@@ -1,15 +1,9 @@
 Easing functions calculate the number between a start and end value at a specific point in time.
-In simpler terms, an easing function determines the path/motion used to get from point **A** to point **B**.
+In simpler terms, an easing function determines the path used to get from point **A** to point **B**.
 
-> "The aspect of time is crucial to motion — things change over time.
-> Nothing can move in “zero time”, or be in two places at once. In other
-> words, a position needs time to change, and it can have only one value
-> at a specific point in time.
+> "The aspect of time is crucial to motion — things change over time. Nothing can move in “zero time”, or be in two places at once. In other words, a position needs time to change, and it can have only one value at a specific point in time.
 >
-> Because position and time have this one-to-one relationship, we can say
-> that position is a function of time. This means that, given a specific point
-> in time, we can find one, and only one, corresponding position."
-> \- [Robert Penner](http://robertpenner.com/easing/penner_chapter7_tweening.pdf)
+> Because position and time have this one-to-one relationship, we can say that position is a function of time. This means that, given a specific point in time, we can find one, and only one, corresponding position." \- [Robert Penner](http://robertpenner.com/easing/penner_chapter7_tweening.pdf)
 
 ### [EaseFunction](https://adamgraham.github.io/STween/Enums/EaseFunction.html)
 
