@@ -1,3 +1,5 @@
+> Nothing in nature moves linearly from one point to another. In reality, things tend to accelerate or decelerate as they move. Our brains are wired to expect this kind of motion, so when animating you should use this to your advantage. Natural motion makes your users feel more comfortable with your apps, which in turn leads to a better overall experience. \- [Paul Lewis](https://developers.google.com/web/fundamentals/design-and-ux/animations/the-basics-of-easing)
+
 ### [Ease](https://adamgraham.github.io/STween/Structs/Ease.html)
 
 An `Ease` is a data type comprised of two properties, an algorithmic classification and an acceleration pattern, which together describe a function that calculates position over time, providing the sense of motion.
