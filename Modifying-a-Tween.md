@@ -44,20 +44,9 @@ tween.delay = 0.5
 Another way of assigning properties on a tween is to use method chaining, an extension provided to the `Tween` protocol. This allows multiple properties to be assigned in a single statement without requiring a variable to store the intermediate results.
 
 ``` swift
-/// Assigns a value to the `ease` property of the tween and returns the
-/// tween for additional chaining.
 @discardableResult func set(ease: Ease) -> Tween
-
-/// Assigns a value to the `reversed` property of the tween and returns the
-/// tween for additional chaining.
 @discardableResult func set(reversed: Bool) -> Tween
-
-/// Assigns a value to the `delay` property of the tween and returns the
-/// tween for additional chaining.
 @discardableResult func set(delay: TimeInterval) -> Tween
-
-/// Assigns a value to the `duration` property of the tween and returns the
-/// tween for additional chaining.
 @discardableResult func set(duration: TimeInterval) -> Tween
 ```
 
