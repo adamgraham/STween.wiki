@@ -9,6 +9,18 @@ The `interpolate` method of the `Interpolatable` protocol works as a bridge betw
 The elapsed time divided over the duration acts a percentage, which is then used to get the resulting interpolated value between the start and end value. Transform these interpolated values into the desired data type, then it can be applied back to the object being animated.
 
 ``` swift
+/**
+ Calculates the value between a start and end value at a specific point in time.
+
+ - Parameters:
+    - ease: The `Ease` used to interpolate values.
+    - start: The start value passed to the `ease` function.
+    - end: The end value passed to the `ease` function.
+    - elapsed: The elapsed amount of time passed to the `ease` function.
+    - duration: The duration of time passed to the `ease` function.
+
+ - Returns: The value interpolated between the start and end value.
+ */
 static func interpolate(from start: Self, to end: Self, with ease: Ease,
                         elapsed: TimeInterval, duration: TimeInterval) -> Self
 ```
